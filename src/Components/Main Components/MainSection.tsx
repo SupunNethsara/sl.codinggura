@@ -1,9 +1,13 @@
-function MainSection() {
-    return (
-        <div>
-            <h1 className='text-3xl font-bold underline' >Main Section</h1>
-        </div>
-    );
-}
+import Home from "../Home/Home.tsx";
+import NavaBar from "./NavaBar.tsx";
 
+function MainSection() {
+  return (
+      <div>
+          <NavaBar/>
+          <Home />
+      </div>
+  )
+
+}
 export default MainSection;
