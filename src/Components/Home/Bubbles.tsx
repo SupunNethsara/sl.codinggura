@@ -1,115 +1,164 @@
-import { motion } from "framer-motion";
-
-function Bubbles() {
+// Bubbles.tsx
+export default function Bubbles() {
   return (
-    <div className="relative w-full h-full">
-      <motion.div
-        className="absolute top-1/4 left-1/4 w-24 h-24 bg-blue-400/30 rounded-full backdrop-blur-sm border-2 border-white/30 shadow-lg flex items-center justify-center cursor-pointer"
-        style={{
-          transformStyle: "preserve-3d",
-          boxShadow: "0 10px 25px rgba(0, 100, 255, 0.4), inset 0 0 15px rgba(255,255,255,0.2)"
-        }}
-        animate={{
-          y: [0, -30, 0],
-          rotateY: [0, 180, 360],
-          rotateX: [0, 15, 0],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        whileHover={{
-          scale: 1.1,
-          boxShadow: "0 15px 35px rgba(0, 100, 255, 0.6)"
-        }}
-      >
-        <div
-          className="w-full h-full flex items-center justify-center"
-          style={{
-            transform: "translateZ(20px)",
-          }}
+    <div>
+      {/* Bubble 1 */}
+      <div className="absolute -top-2 -left-2 w-20 h-20 bg-blue-400/40 rounded-full opacity-70 animate-float shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <svg
+          className="w-10 h-10 animate-pulse"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <svg
-            className="w-16 h-16"
-            viewBox="0 0 128 128"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="64" cy="64" r="24" fill="#61DAFB"/>
-            <path
-              d="M64 24a40 40 0 1 0 0 80 40 40 0 1 0 0-80zm0 8.8a31.2 31.2 0 1 1 0 62.4 31.2 31.2 0 1 1 0-62.4z"
-              fill="#61DAFB"
-            />
-            <path
-              d="M64 38.4a25.6 25.6 0 1 0 0 51.2 25.6 25.6 0 1 0 0-51.2z"
-              fill="#61DAFB"
-            />
-          </svg>
-        </div>
-      </motion.div>
+          <path
+            d="M12 2L22 7V17L12 22L2 17V7L12 2Z"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M2 7L12 12V22"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M22 7L12 12V22"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 12L22 7"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 12L2 7"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
 
-      <motion.div
-        className="absolute top-1/3 right-1/4 w-28 h-28 bg-red-400/30 rounded-full backdrop-blur-sm border-2 border-white/30 shadow-lg flex items-center justify-center cursor-pointer"
-        style={{
-          transformStyle: "preserve-3d",
-          boxShadow: "0 10px 25px rgba(255, 50, 50, 0.4), inset 0 0 15px rgba(255,255,255,0.2)"
-        }}
-        animate={{
-          y: [0, -40, 0],
-          rotateY: [0, 360, 0],
-          rotateZ: [0, 5, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-        whileHover={{
-          scale: 1.1,
-          boxShadow: "0 15px 35px rgba(255, 50, 50, 0.6)"
-        }}
-      >
-        <div
-          className="w-full h-full flex items-center justify-center"
-          style={{
-            transform: "translateZ(20px)",
-          }}
+      {/* Bubble 2 */}
+      <div className="absolute bottom-0 -right-10 w-28 h-28 bg-teal-400/25 rounded-full opacity-90 animate-float animation-delay-2500 shadow-[0_15px_30px_rgba(0,255,255,0.2),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.3)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <svg
+          className="w-14 h-14 mb-4 text-white animate-bounce-slow"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <svg
-            className="w-16 h-16"
-            viewBox="0 0 128 128"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M127.67 46.696L98.321 117.314a3.99 3.99 0 0 1-5.09 2.235L4.406 89.698a3.992 3.992 0 0 1-2.24-5.085L31.515 14a3.99 3.99 0 0 1 5.09-2.24l88.826 29.852a3.99 3.99 0 0 1 2.24 5.084z"
-              fill="#FF2D20"
-            />
-            <path
-              d="M94.059 108.698L122.4 38.08a3.99 3.99 0 0 0-2.24-5.084L67.287 15.698a3.99 3.99 0 0 0-5.09 2.24L33.915 87.314a3.99 3.99 0 0 0 2.24 5.084l52.874 17.762a3.99 3.99 0 0 0 5.03-2.462z"
-              fill="#FF2D20"
-              opacity=".7"
-            />
-            <path
-              d="M78.903 55.976L64 61.314l-14.903-5.338L64 14l14.903 41.976z"
-              fill="#FFF"
-            />
-            <path
-              d="M64 61.314l14.903 5.338L64 114l-14.903-47.348L64 61.314z"
-              fill="#FFF"
-              opacity=".7"
-            />
-          </svg>
-        </div>
-      </motion.div>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M12 2l7 4v5c0 5.25-3.5 10-7 11-3.5-1-7-5.75-7-11V6l7-4z"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M10 11v2a2 2 0 104 0v-2a2 2 0 00-4 0z"
+          />
+        </svg>
+      </div>
 
-      <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 border-2 border-white/20 rounded-xl shadow-[0_0_30px_rgba(255,255,255,0.1)]"></div>
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
-        <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-white/40 to-transparent"></div>
+      {/* Bubble 3 */}
+      <div className="absolute -bottom-12 -left-5 w-20 h-20 bg-blue-400/30 rounded-full opacity-70 animate-float animation-delay-1500 shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <svg
+          className="w-10 h-10 animate-pulse"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M7 8L3 12L7 16"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M17 8L21 12L17 16"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14 4L10 20"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+
+      {/* Bubble 4 */}
+      <div className="absolute top-1/4 -right-4 w-16 h-16 bg-blue-400/20 rounded-full opacity-70 animate-float animation-delay-2000 shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <svg
+          className="w-8 h-8 animate-pulse"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 8C16.9706 8 21 6.65685 21 5C21 3.34315 16.9706 2 12 2C7.02944 2 3 3.34315 3 5C3 6.65685 7.02944 8 12 8Z"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M21 12C21 13.66 17 15 12 15C7 15 3 13.66 3 12"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M3 5V19C3 20.66 7 22 12 22C17 22 21 20.66 21 19V5"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+
+      {/* Bubble 5 */}
+      <div className="absolute top-25 -left-10 w-24 h-24 bg-purple-400/20 rounded-full opacity-80 animate-float animation-delay-500 shadow-[0_10px_25px_rgba(125,95,255,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <svg
+          className="w-12 h-12 animate-spin-slow"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16 12L12 12L12 8"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8 12L12 12L12 16"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </div>
   );
 }
-
-export default Bubbles;

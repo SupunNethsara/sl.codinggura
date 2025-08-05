@@ -1,31 +1,43 @@
-import { useEffect } from 'react';
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Bubbles from "./Bubbles.tsx";
-
+import { useLanguage } from "../../Context/LanuageContext.tsx";
 
 function Home() {
-  useEffect(() => {
-    }, []);
-
+  const { isSinhala } = useLanguage();
   const [ref, inView] = useInView({
     threshold: 0.5,
-    triggerOnce: false
+    triggerOnce: false,
   });
+
+  // Inline translations
+  const translations = {
+    title: isSinhala
+      ? "සාර්ථක මෘදුකාංග ඉංජිනේරුවෙකු වීම ඔබේ සිහිල්වද?"
+      : "Is your dream to become a successful software engineer quickly?",
+    subtitle: isSinhala
+      ? "එසේනම් අප හා එකතුවී ඔබේ අනාගතය කරා පියවර ගන්න!"
+      : "Then join us now and take the first step toward your future!",
+    learnMore: isSinhala ? "තවත් ඉගෙන ගන්න" : "Learn More",
+    getStarted: isSinhala ? "ආරම්භ කරන්න" : "Get Started"
+  };
 
   return (
     <div className="min-h-screen">
-      <div className='bg-gradient-to-br from-[#253859] to-[#3D5D87] w-full h-screen overflow-hidden' ref={ref}>
-        <div className="max-w-7xl mx-auto h-full flex flex-col md:flex-row items-center px-6">
-          {/* Left Side - Content */}
+      <div
+        className="bg-gradient-to-br from-[#253859] to-[#3D5D87] w-full h-screen overflow-hidden"
+        ref={ref}
+      >
+        <div className="md:max-w-7xl mx-auto h-full flex flex-col md:flex-row items-center px-6">
           <div className="md:w-1/2 text-white py-12 md:py-0">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+              key={`title-${isSinhala}`}
             >
-              Is your dream to become a successful software engineer quickly?
+              {translations.title}
             </motion.h1>
 
             <motion.p
@@ -33,8 +45,9 @@ function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-xl md:text-2xl mb-10"
+              key={`subtitle-${isSinhala}`}
             >
-              Then join us now and take the first step toward your future!
+              {translations.subtitle}
             </motion.p>
 
             <motion.div
@@ -43,16 +56,24 @@ function Home() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <button className="bg-white text-[#253859] hover:bg-gray-100 font-semibold py-3 px-8 rounded-full text-lg transition duration-300">
-                Learn More
-              </button>
-              <button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#253859] font-semibold py-3 px-8 rounded-full text-lg transition duration-300">
-                Get Started
-              </button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-white text-[#253859] hover:bg-gray-100 font-semibold py-3 px-8 rounded-full text-lg transition duration-300"
+              >
+                {translations.learnMore}
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#253859] font-semibold py-3 px-8 rounded-full text-lg transition duration-300"
+              >
+                {translations.getStarted}
+              </motion.button>
             </motion.div>
           </div>
 
-          <div className="md:w-1/2 relative h-full flex items-center justify-center">
+          <div className="hidden md:w-1/2 relative h-full sm:flex items-center justify-center">
             <motion.div
               className="relative"
               initial={{ opacity: 0, x: 50 }}
@@ -61,47 +82,15 @@ function Home() {
             >
               <motion.img
                 src="coding-illustration.png"
-                alt="Software solutions illustration"
+                alt={isSinhala ? "මෘදුකාංග විසඳුම් නිදර්ශනය" : "Software solutions illustration"}
                 className="max-w-full h-auto object-cover"
                 whileHover={{ scale: 1.03 }}
               />
-              <Bubbles/>
+              <Bubbles />
             </motion.div>
           </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes float {
-          0% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-          100% { transform: translateY(0px) rotate(0deg); }
-        }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-        .animate-pulse {
-          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-        .animate-bounce-slow {
-          animation: bounce-slow 3s infinite;
-        }
-        @keyframes bounce-slow {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 8s linear infinite;
-        }
-        @keyframes spin-slow {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 }

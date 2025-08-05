@@ -1,12 +1,13 @@
 import Home from "../Home/Home.tsx";
 import NavaBar from "./NavaBar.tsx";
+import { LanguageProvider } from "../../Context/LanuageContext.tsx";
 
 function MainSection() {
   return (
-      <div>
-          <NavaBar/>
-          <Home />
-      </div>
+    <LanguageProvider>
+      <NavaBar />
+      <Home />
+    </LanguageProvider>
   )
 
 }
