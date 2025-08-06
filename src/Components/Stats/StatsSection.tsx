@@ -2,7 +2,7 @@ import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useState } from "react";
 import Bubblesstats from "./Bubblesstats.tsx";
-
+import { useLanguage } from "../../Context/LanguageContext.tsx";
 
 function AnimatedCounter({ from = 0, to, duration = 2 }: { from?: number, to: number, duration?: number }) {
   const [count, setCount] = useState(from);
@@ -22,7 +22,7 @@ function AnimatedCounter({ from = 0, to, duration = 2 }: { from?: number, to: nu
           const next = prev + increment;
           return next >= to ? to : next;
         });
-      }, 1000 / 60); // 60fps
+      }, 1000 / 60);
 
       return () => clearInterval(timer);
     }
@@ -36,74 +36,84 @@ function AnimatedCounter({ from = 0, to, duration = 2 }: { from?: number, to: nu
 }
 
 function StatsSection() {
-  const stats = [
-    {
-      title: "Student Enrolled",
-      value: 500,
-      change: "+15.2%",
-      description: "Total active students",
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-          />
-        </svg>
-      ),
-    },
-    {
-      title: "Courses Offered",
-      value: 4,
-      change: "+8.4%",
-      description: "Total active programs",
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-          />
-        </svg>
-      ),
-    },
-    {
-      title: "Graduation Rate",
-      value: 300,
-      change: "+2.1%",
-      description: "Average graduation rate",
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-      ),
-    },
-  ];
+  const languageContext = useLanguage();
+  if (!languageContext) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  const { isSinhala } = languageContext;
+
+  const translations = {
+    title: isSinhala ? "ස්ථාපනයේ තොරතුරු" : "Institute Insights",
+    subtitle: isSinhala ? "අපගේ ආයතනයේ කාර්ය සාධනය සහ වර්ධන මෙට්රික්ස් පිළිබඳ ප්රධාන සංඛ්යාලේඛන" : "Key statistics about our institute's performance and growth metrics",
+    stats: [
+      {
+        title: isSinhala ? "ලියාපදිංචි විද්‍යාර්ථීන්" : "Student Enrolled",
+        value: 500,
+        change: "+15.2%",
+        description: isSinhala ? "සක්‍රීය විද්‍යාර්ථීන්ගේ සම්පූර්ණ ගණන" : "Total active students",
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+        ),
+      },
+      {
+        title: isSinhala ? "පාඨමාලා පිරිනැමීම" : "Courses Offered",
+        value: 4,
+        change: "+8.4%",
+        description: isSinhala ? "සක්‍රීය වැඩසටහන්වල සම්පූර්ණ ගණන" : "Total active programs",
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+            />
+          </svg>
+        ),
+      },
+      {
+        title: isSinhala ? "උපාධි ලබා ගැනීමේ අනුපාතය" : "Graduation Rate",
+        value: 300,
+        change: "+2.1%",
+        description: isSinhala ? "සාමාන්‍ය උපාධි ලබා ගැනීමේ අනුපාතය" : "Average graduation rate",
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        ),
+      },
+    ]
+  };
 
   const [ref, inView] = useInView({
     triggerOnce: true,
@@ -155,10 +165,10 @@ function StatsSection() {
         transition={{ duration: 0.6 }}
       >
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#253859] to-[#3A5881]">
-          Institute Insights
+          {translations.title}
         </h1>
         <p className="text-lg text-gray-500 mt-4">
-          Key statistics about our institute's performance and growth metrics
+          {translations.subtitle}
         </p>
       </motion.div>
       <div className="flex flex-col lg:flex-row gap-8 z-10" ref={ref}>
@@ -169,7 +179,7 @@ function StatsSection() {
           animate={inView ? "visible" : "hidden"}
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {stats.map((stat, index) => (
+            {translations.stats.map((stat, index) => (
               <motion.div
                 key={index}
                 className="p-6 rounded-xl bg-gradient-to-r from-[#253859] to-[#3A5881] text-white shadow-xl hover:shadow-2xl transition-shadow duration-300 h-48 flex flex-col justify-between"
@@ -223,7 +233,7 @@ function StatsSection() {
           <div className="relative rounded-2xl overflow-hidden w-full h-80 sm:h-96 lg:h-[28rem] ">
             <img
               src="https://res.cloudinary.com/dx7waof09/image/upload/v1754469288/vkylh2mjhzvdmei4pacn.png"
-              alt="Students on campus"
+              alt={isSinhala ? "පරිසරයේ සිසුන්" : "Students on campus"}
               className="w-full h-full object-cover"
             />
           </div>
