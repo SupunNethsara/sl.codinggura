@@ -2,49 +2,24 @@
 export default function Bubbles() {
   return (
     <div>
-      {/* Bubble 1 */}
       <div className="absolute -top-2 -left-2 w-20 h-20 bg-blue-400/40 rounded-full opacity-70 animate-float shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
         <svg
-          className="w-10 h-10 animate-pulse"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+            className="w-10 h-10 animate-pulse text-white"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M12 2L22 7V17L12 22L2 17V7L12 2Z"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M2 7L12 12V22"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M22 7L12 12V22"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 12L22 7"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 12L2 7"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinejoin="round"
+              d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
           />
         </svg>
       </div>
 
-      {/* Bubble 2 */}
-      <div className="absolute bottom-0 -right-10 w-28 h-28 bg-teal-400/25 rounded-full opacity-90 animate-float animation-delay-2500 shadow-[0_15px_30px_rgba(0,255,255,0.2),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.3)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+      <div className="absolute bottom-0 -right-10 w-28 h-28 bg-blue-400/30 rounded-full opacity-90 animate-float animation-delay-2500 shadow-[0_15px_30px_rgba(0,255,255,0.2),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.3)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
         <svg
           className="w-14 h-14 mb-4 text-white animate-bounce-slow"
           fill="none"
@@ -128,8 +103,7 @@ export default function Bubbles() {
         </svg>
       </div>
 
-      {/* Bubble 5 */}
-      <div className="absolute top-25 -left-10 w-24 h-24 bg-purple-400/20 rounded-full opacity-80 animate-float animation-delay-500 shadow-[0_10px_25px_rgba(125,95,255,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+      <div className="absolute bottom-30 -left-10 w-24 h-24 bg-blue-400/30 rounded-full opacity-80 animate-float animation-delay-500 shadow-[0_10px_25px_rgba(125,95,255,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
         <svg
           className="w-12 h-12 animate-spin-slow"
           viewBox="0 0 24 24"

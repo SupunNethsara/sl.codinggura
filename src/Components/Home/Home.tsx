@@ -10,7 +10,6 @@ function Home() {
     triggerOnce: false,
   });
 
-  // Inline translations
   const translations = {
     title: isSinhala
       ? "සාර්ථක මෘදුකාංග ඉංජිනේරුවෙකු වීම ඔබේ සිහිල්වද?"
@@ -28,8 +27,8 @@ function Home() {
         className="bg-gradient-to-br from-[#253859] to-[#3D5D87] w-full h-screen overflow-hidden"
         ref={ref}
       >
-        <div className="md:max-w-7xl mx-auto h-full flex flex-col md:flex-row items-center px-6">
-          <div className="md:w-1/2 text-white py-12 md:py-0">
+        <div className="max-w-7xl mx-auto h-full flex md:flex-col  lg:flex-row items-center px-6">
+          <div className="md:w-1/2 text-white py-12 md:py-0 md:order-2  lg:order-1">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -73,7 +72,7 @@ function Home() {
             </motion.div>
           </div>
 
-          <div className="hidden md:w-1/2 relative h-full sm:flex items-center justify-center">
+          <div className="hidden md:w-1/2 relative h-full sm:flex items-center justify-center md:order-1 lg:order-2">
             <motion.div
               className="relative"
               initial={{ opacity: 0, x: 50 }}
