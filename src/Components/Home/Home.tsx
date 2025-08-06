@@ -1,10 +1,14 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Bubbles from "./Bubbles.tsx";
-import { useLanguage } from "../../Context/LanuageContext.tsx";
+import { useLanguage } from "../../Context/LanguageContext.tsx";
 
 function Home() {
-  const { isSinhala } = useLanguage();
+  const languageContext = useLanguage();
+  if (!languageContext) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  const { isSinhala } = languageContext;
   const [ref, inView] = useInView({
     threshold: 0.5,
     triggerOnce: false,
@@ -22,13 +26,13 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="md:h-auto lg:min-h-screen">
       <div
-        className="bg-gradient-to-br from-[#253859] to-[#3D5D87] w-full h-screen overflow-hidden"
+        className="bg-gradient-to-br from-[#253859] to-[#3D5D87] w-full md:h-auto lg:h-screen overflow-hidden"
         ref={ref}
       >
         <div className="max-w-7xl mx-auto h-full flex md:flex-col  lg:flex-row items-center px-6">
-          <div className="md:w-1/2 text-white py-12 md:py-0 md:order-2  lg:order-1">
+          <div className="mt-8 md:w-full  md:mx-auto md:justify-center text-center items-center md:m-7 lg:text-left lg:w-1/2 text-white py-12 md:py-0 md:order-2  lg:order-1">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -53,7 +57,7 @@ function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col md:justify-center text-center items-center lg:float-left sm:flex-row gap-4"
             >
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -72,7 +76,7 @@ function Home() {
             </motion.div>
           </div>
 
-          <div className="hidden md:w-1/2 relative h-full sm:flex items-center justify-center md:order-1 lg:order-2">
+          <div className="hidden md:w-3/6 h-auto  lg:w-1/2 relative lg:h-full sm:flex items-center justify-center md:order-1 lg:order-2">
             <motion.div
               className="relative"
               initial={{ opacity: 0, x: 50 }}
@@ -82,7 +86,7 @@ function Home() {
               <motion.img
                 src="coding-illustration.png"
                 alt={isSinhala ? "මෘදුකාංග විසඳුම් නිදර්ශනය" : "Software solutions illustration"}
-                className="max-w-full h-auto object-cover"
+                className="md:mt-15 lg:mt-0 lg:max-w-full h-auto object-cover"
                 whileHover={{ scale: 1.03 }}
               />
               <Bubbles />

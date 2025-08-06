@@ -1,11 +1,45 @@
-import { motion } from "framer-motion";
+import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { useEffect, useState } from "react";
+import Bubblesstats from "./Bubblesstats.tsx";
+
+
+function AnimatedCounter({ from = 0, to, duration = 2 }: { from?: number, to: number, duration?: number }) {
+  const [count, setCount] = useState(from);
+  const controls = useAnimation();
+
+  useEffect(() => {
+    controls.start({
+      opacity: [0, 1],
+      transition: { duration: 0.5 }
+    });
+
+    const increment = to / (duration * 60);
+
+    if (from < to) {
+      const timer = setInterval(() => {
+        setCount(prev => {
+          const next = prev + increment;
+          return next >= to ? to : next;
+        });
+      }, 1000 / 60); // 60fps
+
+      return () => clearInterval(timer);
+    }
+  }, [from, to, duration, controls]);
+
+  return (
+    <motion.span animate={controls}>
+      {Math.floor(count).toLocaleString()}
+    </motion.span>
+  );
+}
 
 function StatsSection() {
   const stats = [
     {
       title: "Student Enrolled",
-      value: "500",
+      value: 500,
       change: "+15.2%",
       description: "Total active students",
       icon: (
@@ -27,7 +61,7 @@ function StatsSection() {
     },
     {
       title: "Courses Offered",
-      value: "4",
+      value: 4,
       change: "+8.4%",
       description: "Total active programs",
       icon: (
@@ -49,7 +83,7 @@ function StatsSection() {
     },
     {
       title: "Graduation Rate",
-      value: "300",
+      value: 300,
       change: "+2.1%",
       description: "Average graduation rate",
       icon: (
@@ -112,9 +146,10 @@ function StatsSection() {
   };
 
   return (
-    <div className="container mx-auto bg-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className="container mx-auto bg-white py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <Bubblesstats/>
       <motion.div
-        className="text-center mx-auto mb-12 lg:mb-16 max-w-3xl"
+        className="text-center mx-auto mb-12 lg:mb-16 max-w-3xl z-20"
         initial={{ opacity: 0, y: -20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
@@ -126,8 +161,7 @@ function StatsSection() {
           Key statistics about our institute's performance and growth metrics
         </p>
       </motion.div>
-
-      <div className="flex flex-col lg:flex-row gap-8" ref={ref}>
+      <div className="flex flex-col lg:flex-row gap-8 z-10" ref={ref}>
         <motion.div
           className="w-full lg:w-1/2 order-2 lg:order-1"
           variants={containerVariants}
@@ -152,7 +186,9 @@ function StatsSection() {
                   <p className="text-white/80 text-sm">{stat.description}</p>
                 </div>
                 <div>
-                  <p className="text-3xl font-bold">{stat.value}</p>
+                  <p className="text-3xl font-bold">
+                    {inView ? <AnimatedCounter to={stat.value} duration={2} /> : "0"}
+                  </p>
                   <div className="flex items-center mt-2">
                     <span
                       className={`text-sm font-medium ${stat.change.startsWith("+") ? "text-green-300" : "text-red-300"}`}
@@ -179,7 +215,7 @@ function StatsSection() {
         </motion.div>
 
         <motion.div
-          className="w-full lg:w-1/2 order-1 lg:order-2 flex items-center justify-center"
+          className="w-full lg:w-1/2 order-1 lg:order-2 flex items-center justify-center z-20"
           variants={imageVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
@@ -190,7 +226,6 @@ function StatsSection() {
               alt="Students on campus"
               className="w-full h-full object-cover"
             />
-
           </div>
         </motion.div>
       </div>

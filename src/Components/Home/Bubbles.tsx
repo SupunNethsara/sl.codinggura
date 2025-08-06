@@ -1,8 +1,8 @@
-// Bubbles.tsx
+// Bubblesstats.tsx
 export default function Bubbles() {
   return (
     <div>
-      <div className="absolute -top-2 -left-2 w-20 h-20 bg-blue-400/40 rounded-full opacity-70 animate-float shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
+      <div className=" absolute -top-2 -left-2 w-20 h-20 bg-blue-400/40 rounded-full opacity-70 animate-float shadow-[0_10px_25px_rgba(0,0,0,0.3),inset_0_-5px_10px_rgba(0,0,0,0.2),inset_0_5px_10px_rgba(255,255,255,0.2)] flex items-center justify-center hover:scale-110 transition-transform duration-300">
         <svg
             className="w-10 h-10 animate-pulse text-white"
             viewBox="0 0 24 24"
