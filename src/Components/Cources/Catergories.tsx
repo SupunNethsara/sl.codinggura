@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "../../Context/LanguageContext.tsx";
+import { useNavigate} from "react-router-dom";
 
 function Courses() {
+    const navigate = useNavigate();
     const languageContext = useLanguage();
     if (!languageContext) {
         throw new Error('useLanguage must be used within a LanguageProvider');
@@ -9,16 +11,7 @@ function Courses() {
     const { isSinhala } = languageContext;
 
     const courses = [
-        {
-            title: isSinhala ? "React Native ඩෙවලපර් පුහුණුව" : "React Native Developer Training",
-            subtitle: isSinhala ? "(මොබයිල් යෙදුම්)" : "(Mobile App) Course",
-            description: isSinhala
-                ? "මෙම පාඨමාලාව ඔස්සේ ඔබට React Native, TypeScript, JavaScript සහ Laravel (පසුපස) පිළිබඳ සවිස්තරාත්මක පුහුණුව ලබා දෙනු ලැබේ, මොබයිල් යෙදුම් ඩෙවලපර්වරයෙකු ලෙස මෘදුකාංග කර්මාන්තයට ඇතුළු වීමට අවශ්ය කුසලතාවලින් සන්නද්ධ වනු ඇත."
-                : "Through this course, you will receive comprehensive training in React Native, TypeScript, JavaScript, and Laravel (Back-end), equipping you with the essential skills to enter the software industry as a Mobile App Developer.",
-            image: "https://res.cloudinary.com/dx7waof09/image/upload/v1754480805/fedprs1l2smvc2ved059.jpg",
-            reverse: false,
-            skills: ["React Native", "TypeScript", "JavaScript", "Laravel"]
-        },
+
         {
             title: "PHP & LARAVEL",
             subtitle: "",
@@ -27,9 +20,21 @@ function Courses() {
                 : "This course provides in-depth training on PHP, a highly in-demand programming language in the software industry, and Laravel, one of its most popular frameworks. You will also gain solid knowledge of Object-Oriented Programming (OOP), MySQL, REST APIs, and Testing.",
             image: "https://res.cloudinary.com/dx7waof09/image/upload/v1754480803/fjzneaasqhvmdhqwgbim.jpg",
             reverse: true,
-            skills: ["PHP", "Laravel", "MySQL", "REST APIs"]
+            skills: ["PHP", "Laravel", "MySQL", "REST APIs"],
+            path: "laravel"
         }
         ,
+        {
+            title: isSinhala ? "React Native Developer Training" : "React Native Developer Training",
+            subtitle: isSinhala ? "(මොබයිල් යෙදුම්)" : "(Mobile App) Course",
+            description: isSinhala
+                ? "මෙම පාඨමාලාව තුලින් ඔබට Mobile App Developer කෙනෙකු වශයෙන් මෘදුකාංග ක්ෂේත්‍රයට පිවිසීමට අවශ්‍ය වන React Native, Typescript, Javascript හා Laravel (Back-end) යනාදී දෑ පිළිබඳව ඔබට මනා පුහුණුවක් ලබා ගත හැකි වේ."
+                : "This course provides comprehensive training in React Native, TypeScript, JavaScript and Laravel (Back-end), equipping you with the essential skills to enter the software industry as a Mobile App Developer. You'll gain hands-on experience in building cross-platform mobile applications using modern development techniques.",
+            image: "https://res.cloudinary.com/dx7waof09/image/upload/v1754539359/b8i17mxblciwmqnsdygp.jpg",
+            reverse: false,
+            skills: ["React Native", "TypeScript", "JavaScript", "Laravel", "Mobile UI", "API Integration"],
+            path: "reactnative"
+        },
         {
             title: "Full Stack Web Development",
             subtitle: "",
@@ -37,8 +42,9 @@ function Courses() {
             ?"මෘදුකාංග ක්ෂේත්‍රය තුල ඉහල ඉල්ලුමක් පවතින PHP පරිගණක භාෂාව හා එහි framework එකක් වන Laravel භාවිතා කරන අකාරය පිළිබදව හා OOP, MySql, REST API හා Testing පිළිබදවද ඔබට මනා පුහුණුවක් මෙම පාඨමාලව තුලින් ලබාගත හැක."
                 : "Through this course, you will be able to enter the software field as a Full-Stack Developer after receiving thorough training in React, Laravel, and MySql, which are in high demand in the software field."
         , image: "https://res.cloudinary.com/dx7waof09/image/upload/v1754482214/xvzgmvut3no36ybhop6h.png",
-            reverse: false,
-            skills: ["PHP", "Laravel", "MySQL", "REST APIs"]
+            reverse: true,
+            skills: ["PHP", "Laravel", "MySQL", "REST APIs"],
+            path: "fullstack"
         }
     ];
 
@@ -110,6 +116,10 @@ function Courses() {
                                     whileHover={{ scale: 1.03 }}
                                     whileTap={{ scale: 0.97 }}
                                     className="group relative overflow-hidden px-6 py-3 rounded-lg bg-gradient-to-r from-[#253859] to-[#3A5881] text-white font-medium shadow-lg"
+                                    onClick={() => {
+                                        console.log("Navigating to:", "/" + course.path);
+                                        navigate("/" + course.path);
+                                    }}
                                 >
                                     <span className="relative z-10 flex items-center">
                                         {isSinhala ? "තවත් විස්තර" : "More Details"}
@@ -123,6 +133,30 @@ function Courses() {
                         </div>
                     </motion.div>
                 ))}
+            </div>
+            <div className="w-full flex justify-center mt-8">
+                <motion.div
+                    className="group flex items-center space-x-2 cursor-pointer"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                >
+                    <p className="text-[#B8C7E0] text-sm font-semibold tracking-wider uppercase">
+                        See More About Our Courses
+                    </p>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5 text-[#B8C7E0] group-hover:translate-x-1 transition-transform"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                    >
+                        <path
+                            fillRule="evenodd"
+                            d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                        />
+                    </svg>
+                    <div className="h-px bg-gradient-to-r from-[#B8C7E0] to-transparent w-8 group-hover:w-12 transition-all duration-300"></div>
+                </motion.div>
             </div>
         </div>
     );

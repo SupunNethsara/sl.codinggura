@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from "../../Context/LanguageContext.tsx";
+import {Link} from "react-router-dom";
 
 function NavBar() {
   const { isSinhala, toggleLanguage } = useLanguage();
@@ -34,11 +35,11 @@ function NavBar() {
         <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
           <div><img src="/main-logo.png" alt="Logo" className="w-auto h-12" /></div>
 
-          <div className="hidden md:hidden lg:flex space-x-6 p-2">
-            <button className="hover:text-gray-300 transition-colors mr-10">{translations.home}</button>
-            <button className="hover:text-gray-300 transition-colors mr-10">{translations.courses}</button>
-            <button className="hover:text-gray-300 transition-colors mr-10">{translations.about}</button>
-            <button className="hover:text-gray-300 transition-colors mr-10">{translations.lms}</button>
+          <div className="hidden md:hidden lg:flex space-x-4 p-2">
+            <Link to="/"><button className="hover:text-gray-300 transition-colors mr-10">{translations.home}</button></Link>
+            <Link to="/courses"><button className="hover:text-gray-300 transition-colors mr-10">{translations.courses}</button></Link>
+            <Link to="/about"><button className="hover:text-gray-300 transition-colors mr-10">{translations.about}</button></Link>
+            <Link to="/lms"><button className="hover:text-gray-300 transition-colors mr-10">{translations.lms}</button></Link>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -77,10 +78,10 @@ function NavBar() {
                   className="lg:hidden bg-[#253859] z-50 shadow-lg overflow-hidden"
               >
                 <div className="flex flex-col space-y-4 p-4 max-w-7xl mx-auto">
-                  <button className="hover:text-gray-300 transition-colors text-left py-2">{translations.home}</button>
-                  <button className="hover:text-gray-300 transition-colors text-left py-2">{translations.courses}</button>
-                  <button className="hover:text-gray-300 transition-colors text-left py-2">{translations.about}</button>
-                  <button className="hover:text-gray-300 transition-colors text-left py-2">{translations.lms}</button>
+                  <Link to="/"><button className="hover:text-gray-300 transition-colors mr-10">{translations.home}</button></Link>
+                  <Link to="/courses"><button className="hover:text-gray-300 transition-colors mr-10">{translations.courses}</button></Link>
+                  <Link to="/about"><button className="hover:text-gray-300 transition-colors mr-10">{translations.about}</button></Link>
+                  <Link to="/lms"><button className="hover:text-gray-300 transition-colors mr-10">{translations.lms}</button></Link>
                   <button className="bg-white text-[#253859] font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors mt-2">
                     {translations.join}
                   </button>
