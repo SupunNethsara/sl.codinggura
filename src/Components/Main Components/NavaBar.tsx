@@ -57,7 +57,7 @@ function NavBar() {
               </motion.button>
             </div>
 
-            <button className={`hidden md:block ${isScrolled ? 'bg-white text-[#253859]' : 'bg-[#253859] text-white'} text-sm font-semibold py-3 px-4 rounded-full hover:bg-gray-100 transition-colors`}>
+            <button className={`hidden md:block ${isScrolled ? 'bg-white text-[#253859]' : 'bg-[#253859] text-white'} text-sm font-semibold py-3 px-4 rounded-full hover:bg-gray-800 transition-colors`}>
               {translations.join}
             </button>
 

@@ -4,7 +4,7 @@ import { LanguageProvider } from "../../Context/LanguageContext.tsx";
 import StatsSection from "../Stats/StatsSection.tsx";
 import Corces from "../Cources/Corces.tsx";
 import {BrowserRouter, Routes , Route} from "react-router-dom";
-import Laravel from "../AboutCorces/Laravel.tsx";
+import { Laravel} from "../AboutCorces/Laravel.tsx";
 import ReactNative from "../AboutCorces/ReactNative.tsx";
 import FullStackDevelopment from "../AboutCorces/FullStackDevelopment.tsx";
 
