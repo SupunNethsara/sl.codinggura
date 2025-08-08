@@ -7,6 +7,7 @@ import {BrowserRouter, Routes , Route} from "react-router-dom";
 import { Laravel} from "../AboutCorces/Laravel.tsx";
 import ReactNative from "../AboutCorces/ReactNative.tsx";
 import FullStackDevelopment from "../AboutCorces/FullStackDevelopment.tsx";
+import MainStructure from "../AboutUs/MainStructure.tsx";
 
 function MainSection() {
   return (
@@ -19,6 +20,7 @@ function MainSection() {
                           <Home />
                           <StatsSection />
                           <Corces />
+                          <MainStructure/>
                       </>
                   } />
                   <Route path="/laravel" element={<Laravel />} />

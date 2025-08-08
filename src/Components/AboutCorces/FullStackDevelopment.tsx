@@ -466,7 +466,6 @@ function FullStackDevelopment() {
   return (
     <div className="bg-gradient-to-b from-[#253859] to-[#3A5881] py-16 px-4 sm:px-6 lg:px-8 min-h-screen">
       <div className="max-w-7xl mx-auto mt-10">
-        {/* Course Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -490,7 +489,7 @@ function FullStackDevelopment() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
             </div>
-            <div className="bg-[#21314E] backdrop-blur-sm w-full mt-5 rounded-xl p-6 inline-block mb-6">
+            <div className="bg-[#21314F] backdrop-blur-sm w-full mt-5 rounded-xl p-6 block mb-6" style={{ backgroundColor: '#21314F' }}>
               <div className="flex items-baseline gap-4">
                 <span className="text-3xl font-bold text-white">
                   {courseData.price}
@@ -524,7 +523,6 @@ function FullStackDevelopment() {
           </ul>
         </motion.div>
 
-        {/* Bonuses Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
