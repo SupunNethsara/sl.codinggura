@@ -8,6 +8,7 @@ import { Laravel} from "../AboutCorces/Laravel.tsx";
 import ReactNative from "../AboutCorces/ReactNative.tsx";
 import FullStackDevelopment from "../AboutCorces/FullStackDevelopment.tsx";
 import MainStructure from "../AboutUs/MainStructure.tsx";
+import FeaturesList from "../Features/FeaturesList.tsx";
 
 function MainSection() {
   return (
@@ -21,6 +22,7 @@ function MainSection() {
                           <StatsSection />
                           <Corces />
                           <MainStructure/>
+                        <FeaturesList/>
                       </>
                   } />
                   <Route path="/laravel" element={<Laravel />} />
