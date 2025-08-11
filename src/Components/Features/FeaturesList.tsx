@@ -14,7 +14,7 @@ type Shape = {
 type Benefit  = {
     title: string;
     content: string;
-    icon: JSX.Element ;
+    icon: React.ReactNode;
 };
 
 const WhyChooseUs = () => {
