@@ -43,7 +43,7 @@ const Feedback = () => {
         {
             id: 3,
             name: 'pasindu Lakshan',
-            role: 'Student',
+            role: 'ICBT Student',
             comment: 'Learning with Coding Gura Academy is truly transformative. The lessons are clear and practical, making complex concepts easy to grasp. The instructors are patient, passionate, and dedicated to each student\'s success. Beyond coding, they inspire confidence and a love for problem-solving. Coding Gura Academy is where potential grows into achievement.',
             rating: 5,
             avatar: 'pasindu.jpg',

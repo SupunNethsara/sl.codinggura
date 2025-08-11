@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "../../Context/LanguageContext";
+import Footer from "../Footer/Footer.tsx";
 
 interface Feature {
   title: string;
@@ -277,268 +278,276 @@ export function Laravel() {
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#253859] to-[#3A5881] py-16 px-4 sm:px-6 lg:px-8 min-h-screen">
-      <div className="max-w-7xl mx-auto mt-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row gap-12 items-center mb-16"
-        >
-          <div className="lg:w-1/2">
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              {courseData.title}
-            </h1>
-            <p className="text-lg text-[#B8C7E0] mb-6 text-justify">
-              {courseData.description}
-            </p>
-            <div className="bg-[#21314E] backdrop-blur-sm w-full mt-5 rounded-xl p-6 inline-block mb-6">
-              <div className="flex items-baseline gap-4">
-    <span className="text-3xl font-bold text-white">
-      {courseData.price}
-    </span>
-                <span className="text-[#B8C7E0]">
-      {isSinhala
-        ? `(මාසික රු 5,000/- බැගින්)`
-        : `(${courseData.monthly})`}
-    </span>
-              </div>
-              <p className="text-[#B8C7E0] mt-2">
-                {isSinhala ? (
-                  <>
-                    ✅ සම්පුර්ණ පාඨමාලා ගාස්තුව රු 25,000/- කි. (කිසිදු අමතර අයකිරීමක් නොමැත.)
-                    <br />
-                    ✅ පාඨමාලා ගාස්තුව එකවර ගෙවනු ලබන්නේ නම් ඔබට රු 2,000/- ක වට්ටම්ක් හිමිවනු ඇත. එවිට සම්පුර්ණ පාඨමාලා ගාසිතුව රු 23,000/- පමණක් වේ.
-                    <br />
-                    ✅ මාසික වාරික වශයෙන් ගෙවීම් කිරීමටද පහසුකම පවතින අතර එවිට මසකට රු 5,000/- බැගින් ගෙවිම් සිදුකල හැක. (5,000/- X 5 Months = 25,000/-)
-                  </>
-                ) : (
-                  <>
-                    ✅ Full course fee: 25,000 LKR (No additional charges)
-                    <br />
-                    ✅ Get a 2,000 LKR discount if you pay the full amount at once (Total: 23,000 LKR)
-                    <br />
-                    ✅ Monthly installment option available (5,000 LKR x 5 months = 25,000 LKR)
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-          <div className="lg:w-1/2">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src={courseData.image}
-                alt={courseData.title}
-                className="w-full h-auto object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-            </div>
-            <div className="bg-[#21314E] backdrop-blur-sm w-full mt-5 rounded-xl p-6 inline-block mb-6">
-              <div className="flex items-baseline gap-4">
-                <span className="text-3xl font-bold text-white">
-                  {courseData.price}
-                </span>
-                <span className="text-[#B8C7E0]">
-                  {courseData.monthly} ({courseData.duration})
-                </span>
-              </div>
-              <p className="text-[#B8C7E0] mt-2">{courseData.schedule}</p>
-            </div>
-          </div>
-
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="bg-[#21314E] rounded-xl p-8 mb-7"
-        >
-          <h2 className="text-2xl font-bold text-white mb-6">
-            {isSinhala
-              ? "පාඨමාලාව පිළිබඳ සවිස්තරාත්මක විස්තර"
-              : "Course Details"}
-          </h2>
-          <ul className="space-y-4 text-[#B8C7E0]">
-            {courseData.fullDescription.map((item, index) => (
-              <li key={index} className="flex items-start">
-                <span className="text-white mr-2">•</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
-        >
-          {courseData.features.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-[#21314E] rounded-xl p-6 hover:shadow-lg transition-shadow hover:transform hover:-translate-y-1"
-            >
-              <div className="text-3xl mb-3">{feature.icon}</div>
-              <h3 className="text-xl font-semibold text-white mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-[#B8C7E0]">{feature.description}</p>
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-3xl font-bold text-white mb-8">
-            {isSinhala ? "පාඨමාලා අන්තර්ගතය" : "Course Syllabus"}
-          </h2>
-          <div className="space-y-4">
-            {courseData.syllabus.map((section, index) => (
-              <div
-                key={index}
-                className="bg-[#21314E] rounded-xl overflow-hidden"
-              >
-                <button
-                  onClick={() => toggleAccordion(index)}
-                  className="w-full flex justify-between items-center p-6 text-left hover:bg-[#253859] transition-colors"
-                >
-                  <h3 className="text-xl font-semibold text-white">
-                    {section.title}
-                  </h3>
-                  <svg
-                    className={`w-6 h-6 text-[#B8C7E0] transform transition-transform ${
-                      activeIndex === index ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
-                {activeIndex === index && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="px-6 pb-6"
-                  >
-                    <ul className="space-y-2">
-                      {section.items.map((item, i) => (
-                        <li key={i} className="flex items-start text-[#B8C7E0]">
-                          <svg
-                            className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                            />
-                          </svg>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-3xl font-bold text-white mb-8">
-            {isSinhala ? "පොදු ප්‍රශ්න" : "FAQs"}
-          </h2>
-          <div className="space-y-4">
-            {courseData.faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="bg-[#21314E] rounded-xl overflow-hidden"
-              >
-                <button
-                  onClick={() => toggleAccordion(index + 100)}
-                  className="w-full flex justify-between items-center p-6 text-left hover:bg-[#253859] transition-colors"
-                >
-                  <h3 className="text-lg font-medium text-white">
-                    {faq.question}
-                  </h3>
-                  <svg
-                    className={`w-6 h-6 text-[#B8C7E0] transform transition-transform ${
-                      activeIndex === index + 100 ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
-                {activeIndex === index + 100 && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="px-6 pb-6 text-[#B8C7E0]"
-                  >
-                    {faq.answer}
-                  </motion.div>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-gradient-to-r from-[#3A5881] to-[#253859] text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all"
+    <>
+      <div className="bg-gradient-to-b from-[#253859] to-[#3A5881] py-16 px-4 sm:px-6 lg:px-8 min-h-screen">
+        <div className="max-w-7xl mx-auto mt-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col lg:flex-row gap-12 items-center mb-16"
           >
-            {isSinhala ? "දැන් ලියාපදිංචි වන්න" : "Enroll Now"}
-          </motion.button>
-        </motion.div>
+            <div className="lg:w-1/2">
+              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+                {courseData.title}
+              </h1>
+              <p className="text-lg text-[#B8C7E0] mb-6 text-justify">
+                {courseData.description}
+              </p>
+              <div className="bg-[#21314E] backdrop-blur-sm w-full mt-5 rounded-xl p-6 inline-block mb-6">
+                <div className="flex items-baseline gap-4">
+                  <span className="text-3xl font-bold text-white">
+                    {courseData.price}
+                  </span>
+                  <span className="text-[#B8C7E0]">
+                    {isSinhala
+                      ? `(මාසික රු 5,000/- බැගින්)`
+                      : `(${courseData.monthly})`}
+                  </span>
+                </div>
+                <p className="text-[#B8C7E0] mt-2">
+                  {isSinhala ? (
+                    <>
+                      ✅ සම්පුර්ණ පාඨමාලා ගාස්තුව රු 25,000/- කි. (කිසිදු අමතර
+                      අයකිරීමක් නොමැත.)
+                      <br />
+                      ✅ පාඨමාලා ගාස්තුව එකවර ගෙවනු ලබන්නේ නම් ඔබට රු 2,000/- ක
+                      වට්ටම්ක් හිමිවනු ඇත. එවිට සම්පුර්ණ පාඨමාලා ගාසිතුව රු
+                      23,000/- පමණක් වේ.
+                      <br />✅ මාසික වාරික වශයෙන් ගෙවීම් කිරීමටද පහසුකම පවතින
+                      අතර එවිට මසකට රු 5,000/- බැගින් ගෙවිම් සිදුකල හැක.
+                      (5,000/- X 5 Months = 25,000/-)
+                    </>
+                  ) : (
+                    <>
+                      ✅ Full course fee: 25,000 LKR (No additional charges)
+                      <br />
+                      ✅ Get a 2,000 LKR discount if you pay the full amount at
+                      once (Total: 23,000 LKR)
+                      <br />✅ Monthly installment option available (5,000 LKR x
+                      5 months = 25,000 LKR)
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <div className="lg:w-1/2">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src={courseData.image}
+                  alt={courseData.title}
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              </div>
+              <div className="bg-[#21314E] backdrop-blur-sm w-full mt-5 rounded-xl p-6 inline-block mb-6">
+                <div className="flex items-baseline gap-4">
+                  <span className="text-3xl font-bold text-white">
+                    {courseData.price}
+                  </span>
+                  <span className="text-[#B8C7E0]">
+                    {courseData.monthly} ({courseData.duration})
+                  </span>
+                </div>
+                <p className="text-[#B8C7E0] mt-2">{courseData.schedule}</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="bg-[#21314E] rounded-xl p-8 mb-7"
+          >
+            <h2 className="text-2xl font-bold text-white mb-6">
+              {isSinhala
+                ? "පාඨමාලාව පිළිබඳ සවිස්තරාත්මක විස්තර"
+                : "Course Details"}
+            </h2>
+            <ul className="space-y-4 text-[#B8C7E0]">
+              {courseData.fullDescription.map((item, index) => (
+                <li key={index} className="flex items-start">
+                  <span className="text-white mr-2">•</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+          >
+            {courseData.features.map((feature, index) => (
+              <div
+                key={index}
+                className="bg-[#21314E] rounded-xl p-6 hover:shadow-lg transition-shadow hover:transform hover:-translate-y-1"
+              >
+                <div className="text-3xl mb-3">{feature.icon}</div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-[#B8C7E0]">{feature.description}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">
+              {isSinhala ? "පාඨමාලා අන්තර්ගතය" : "Course Syllabus"}
+            </h2>
+            <div className="space-y-4">
+              {courseData.syllabus.map((section, index) => (
+                <div
+                  key={index}
+                  className="bg-[#21314E] rounded-xl overflow-hidden"
+                >
+                  <button
+                    onClick={() => toggleAccordion(index)}
+                    className="w-full flex justify-between items-center p-6 text-left hover:bg-[#253859] transition-colors"
+                  >
+                    <h3 className="text-xl font-semibold text-white">
+                      {section.title}
+                    </h3>
+                    <svg
+                      className={`w-6 h-6 text-[#B8C7E0] transform transition-transform ${
+                        activeIndex === index ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                  {activeIndex === index && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="px-6 pb-6"
+                    >
+                      <ul className="space-y-2">
+                        {section.items.map((item, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start text-[#B8C7E0]"
+                          >
+                            <svg
+                              className="w-5 h-5 mr-2 mt-0.5 flex-shrink-0"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <h2 className="text-3xl font-bold text-white mb-8">
+              {isSinhala ? "පොදු ප්‍රශ්න" : "FAQs"}
+            </h2>
+            <div className="space-y-4">
+              {courseData.faqs.map((faq, index) => (
+                <div
+                  key={index}
+                  className="bg-[#21314E] rounded-xl overflow-hidden"
+                >
+                  <button
+                    onClick={() => toggleAccordion(index + 100)}
+                    className="w-full flex justify-between items-center p-6 text-left hover:bg-[#253859] transition-colors"
+                  >
+                    <h3 className="text-lg font-medium text-white">
+                      {faq.question}
+                    </h3>
+                    <svg
+                      className={`w-6 h-6 text-[#B8C7E0] transform transition-transform ${
+                        activeIndex === index + 100 ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                  {activeIndex === index + 100 && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="px-6 pb-6 text-[#B8C7E0]"
+                    >
+                      {faq.answer}
+                    </motion.div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* CTA Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-gradient-to-r from-[#3A5881] to-[#253859] text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all"
+            >
+              {isSinhala ? "දැන් ලියාපදිංචි වන්න" : "Enroll Now"}
+            </motion.button>
+          </motion.div>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }
-
-

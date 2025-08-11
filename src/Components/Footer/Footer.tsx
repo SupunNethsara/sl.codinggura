@@ -58,7 +58,7 @@ const Footer = () => {
                         variants={itemVariants}
                         className="space-y-4"
                     >
-                        <h2 className="text-2xl font-bold">Coding Gura</h2>
+                        <img src="main-logo.png" alt="Logo" className="50" />
                         <p className="text-gray-300">
                             Transforming careers through quality tech education. Join us on the journey to mastery.
                         </p>
@@ -142,19 +142,7 @@ const Footer = () => {
                     className="mt-12 pt-6 border-t border-[#385780] text-center text-gray-400 text-sm"
                 >
                     <p>© {new Date().getFullYear()} Coding Gura Academy. All rights reserved.</p>
-                    <div className="flex justify-center space-x-4 mt-2">
-                        {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item, index) => (
-                            <motion.a
-                                key={index}
-                                variants={itemVariants}
-                                href="#"
-                                className="hover:text-white transition-colors"
-                                whileHover={{ scale: 1.05 }}
-                            >
-                                {item}
-                            </motion.a>
-                        ))}
-                    </div>
+
                 </motion.div>
             </div>
         </motion.footer>
