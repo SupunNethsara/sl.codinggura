@@ -10,6 +10,7 @@ import FullStackDevelopment from "../AboutCorces/FullStackDevelopment.tsx";
 import MainStructure from "../AboutUs/MainStructure.tsx";
 import FeaturesList from "../Features/FeaturesList.tsx";
 import Feedback from "../Feedbacks/Feedback.tsx";
+import Footer from "../Footer/Footer.tsx";
 
 function MainSection() {
   return (
@@ -25,6 +26,7 @@ function MainSection() {
                           <MainStructure/>
                         <FeaturesList/>
                           <Feedback/>
+                        <Footer/>
                       </>
                   } />
                   <Route path="/laravel" element={<Laravel />} />
