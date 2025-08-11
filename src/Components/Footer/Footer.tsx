@@ -66,7 +66,7 @@ const Footer = () => {
             variants={itemVariants}
             className="space-y-4"
           >
-            <img src="/main-logo.png" alt="Logo" className="h-12 w-auto" />
+            <img src="/main-logo.png" alt="Logo" className="h-16 w-auto" />
             <p className="text-gray-300">
               Transforming careers through quality tech education. Join us on the journey to mastery.
             </p>

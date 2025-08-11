@@ -141,7 +141,7 @@ function MainStructure() {
                         className="md:w-1/2"
                     >
                         <img
-                            src="https://res.cloudinary.com/dx7waof09/image/upload/v1754640329/u8ap1sjp7onxbge3kb46.png"
+                            src="/Business mission-amico.png"
                             alt={isSinhala ? "එක්ව වැඩ කරන කණ්ඩායම" : "Team working together"}
                             className="rounded-lg shadow-lg w-full h-auto"
                         />

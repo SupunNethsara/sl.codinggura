@@ -130,7 +130,7 @@ const Feedback = () => {
                 >
                     <motion.h2
                         variants={cardVariants}
-                        className="text-3xl font-extrabold text-gray-800 sm:text-4xl"
+                        className="text-3xl font-extrabold text-[#395880] sm:text-4xl"
                     >
                         What Our Students Say
                     </motion.h2>
@@ -154,7 +154,7 @@ const Feedback = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <FaChevronLeft className="text-gray-700 text-xl" />
+                        <FaChevronLeft className="text-[#395880]text-xl" />
                     </motion.button>
 
                     <motion.button
@@ -165,7 +165,7 @@ const Feedback = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <FaChevronRight className="text-gray-700 text-xl" />
+                        <FaChevronRight className="text-[#395880] text-xl" />
                     </motion.button>
 
                     <div
@@ -182,7 +182,7 @@ const Feedback = () => {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.5 }}
-                                className="p-8 rounded-xl shadow-2xl bg-white text-gray-800 mx-auto max-w-4xl border border-gray-100
+                                className="p-8 rounded-xl shadow-2xl bg-white text-[#395880] mx-auto max-w-4xl border border-gray-100
                                 transform transition-all duration-500 hover:shadow-3xl hover:-translate-y-1"
                                 style={{
                                     transformStyle: 'preserve-3d',
@@ -196,7 +196,7 @@ const Feedback = () => {
                                 }}
                             >
                                 <div className="flex items-start">
-                                    <FaQuoteLeft className="text-2xl mr-4 mt-1 flex-shrink-0 text-[#253859]" />
+                                    <FaQuoteLeft className="text-2xl mr-4 mt-1 flex-shrink-0 text-[#395880]" />
                                     <div>
                                         <p className="italic mb-6 text-gray-700 text-lg">{feedbacks[activeIndex].comment}</p>
                                         <div className="flex mb-4">

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from "../../Context/LanguageContext.tsx";
-import {NavLink} from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function NavBar() {
   const { isSinhala, toggleLanguage } = useLanguage();
@@ -44,12 +44,13 @@ function NavBar() {
           <div><img src="/main-logo.png" alt="Logo" className="w-auto h-12" /></div>
 
           <div className="hidden md:hidden lg:flex space-x-4 p-2">
+            <Link to="/" >
             <button
-                onClick={() => scrollToSection('home')}
-                className="hover:text-gray-300 transition-colors mr-10"
+              className="hover:text-gray-300 transition-colors mr-10"
             >
               {translations.home}
             </button>
+            </Link>
             <button
                 onClick={() => scrollToSection('courses')}
                 className="hover:text-gray-300 transition-colors mr-10"
@@ -108,12 +109,13 @@ function NavBar() {
                   className="lg:hidden bg-[#253859] z-50 shadow-lg overflow-hidden"
               >
                 <div className="flex flex-col space-y-4 p-4 max-w-7xl mx-auto">
+                  <Link to="/" >
                   <button
-                      onClick={() => scrollToSection('home')}
-                      className="hover:text-gray-300 transition-colors text-left"
+                    className="hover:text-gray-300 transition-colors text-left"
                   >
                     {translations.home}
                   </button>
+                  </Link>
                   <button
                       onClick={() => scrollToSection('courses')}
                       className="hover:text-gray-300 transition-colors text-left"
