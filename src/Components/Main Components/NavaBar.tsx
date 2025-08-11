@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from "../../Context/LanguageContext.tsx";
-import {Link} from "react-router-dom";
+import {NavLink} from "react-router-dom";
 
 function NavBar() {
   const { isSinhala, toggleLanguage } = useLanguage();
@@ -21,6 +21,14 @@ function NavBar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
   const translations = {
     home: isSinhala ? "මුල් පිටුව" : "Home",
     courses: isSinhala ? "පාඨමාලා" : "Courses",
@@ -36,10 +44,29 @@ function NavBar() {
           <div><img src="/main-logo.png" alt="Logo" className="w-auto h-12" /></div>
 
           <div className="hidden md:hidden lg:flex space-x-4 p-2">
-            <Link to="/"><button className="hover:text-gray-300 transition-colors mr-10">{translations.home}</button></Link>
-            <Link to="/courses"><button className="hover:text-gray-300 transition-colors mr-10">{translations.courses}</button></Link>
-            <Link to="/about"><button className="hover:text-gray-300 transition-colors mr-10">{translations.about}</button></Link>
-            <Link to="/lms"><button className="hover:text-gray-300 transition-colors mr-10">{translations.lms}</button></Link>
+            <button
+                onClick={() => scrollToSection('home')}
+                className="hover:text-gray-300 transition-colors mr-10"
+            >
+              {translations.home}
+            </button>
+            <button
+                onClick={() => scrollToSection('courses')}
+                className="hover:text-gray-300 transition-colors mr-10"
+            >
+              {translations.courses}
+            </button>
+            <button
+                onClick={() => scrollToSection('about')}
+                className="hover:text-gray-300 transition-colors mr-10"
+            >
+              {translations.about}
+            </button>
+            <NavLink to="https://lms.codinggura.com/" >
+              <button className="hover:text-gray-300 transition-colors mr-10">
+                {translations.lms}
+              </button>
+            </NavLink>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -57,7 +84,10 @@ function NavBar() {
               </motion.button>
             </div>
 
-            <button className={`hidden md:block ${isScrolled ? ' bg-[#253859] text-white' : 'bg-[#253859] text-white'} text-sm font-semibold py-3 px-4 rounded-full hover:bg-gray-800 transition-colors`}>
+            <button
+                onClick={() => scrollToSection('contact')}
+                className={`hidden md:block ${isScrolled ? 'bg-white/20 text-white' : 'bg-[#253859] text-white'} text-sm font-semibold py-3 px-4 rounded-full hover:bg-gray-800 transition-colors`}
+            >
               {translations.join}
             </button>
 
@@ -78,11 +108,33 @@ function NavBar() {
                   className="lg:hidden bg-[#253859] z-50 shadow-lg overflow-hidden"
               >
                 <div className="flex flex-col space-y-4 p-4 max-w-7xl mx-auto">
-                  <Link to="/"><button className="hover:text-gray-300 transition-colors mr-10">{translations.home}</button></Link>
-                  <Link to="/courses"><button className="hover:text-gray-300 transition-colors mr-10">{translations.courses}</button></Link>
-                  <Link to="/about"><button className="hover:text-gray-300 transition-colors mr-10">{translations.about}</button></Link>
-                  <Link to="/lms"><button className="hover:text-gray-300 transition-colors mr-10">{translations.lms}</button></Link>
-                  <button className="bg-white text-[#253859] font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors mt-2">
+                  <button
+                      onClick={() => scrollToSection('home')}
+                      className="hover:text-gray-300 transition-colors text-left"
+                  >
+                    {translations.home}
+                  </button>
+                  <button
+                      onClick={() => scrollToSection('courses')}
+                      className="hover:text-gray-300 transition-colors text-left"
+                  >
+                    {translations.courses}
+                  </button>
+                  <button
+                      onClick={() => scrollToSection('about')}
+                      className="hover:text-gray-300 transition-colors text-left"
+                  >
+                    {translations.about}
+                  </button>
+                  <NavLink to="https://lms.codinggura.com/" >
+                    <button className="hover:text-gray-300 transition-colors text-left">
+                      {translations.lms}
+                    </button>
+                  </NavLink>
+                  <button
+                      onClick={() => scrollToSection('contact')}
+                      className="bg-white text-[#253859] font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors mt-2"
+                  >
                     {translations.join}
                   </button>
                 </div>

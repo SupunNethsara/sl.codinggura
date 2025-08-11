@@ -196,7 +196,7 @@ const Feedback = () => {
                                 }}
                             >
                                 <div className="flex items-start">
-                                    <FaQuoteLeft className="text-2xl mr-4 mt-1 flex-shrink-0 text-blue-400" />
+                                    <FaQuoteLeft className="text-2xl mr-4 mt-1 flex-shrink-0 text-[#253859]" />
                                     <div>
                                         <p className="italic mb-6 text-gray-700 text-lg">{feedbacks[activeIndex].comment}</p>
                                         <div className="flex mb-4">
@@ -242,7 +242,7 @@ const Feedback = () => {
                             <motion.button
                                 key={index}
                                 onClick={() => setActiveIndex(index)}
-                                className={`w-3 h-3 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-blue-500 w-6' : 'bg-gray-300 hover:bg-gray-400'}`}
+                                className={`w-3 h-3 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-[#253859] w-6' : 'bg-gray-300 hover:bg-gray-400'}`}
                                 aria-label={`Go to feedback ${index + 1}`}
                                 whileHover={{ scale: 1.2 }}
                                 whileTap={{ scale: 0.9 }}

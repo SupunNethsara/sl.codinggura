@@ -134,30 +134,7 @@ function Courses() {
                     </motion.div>
                 ))}
             </div>
-            <div className="w-full flex justify-center mt-8">
-                <motion.div
-                    className="group flex items-center space-x-2 cursor-pointer"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                >
-                    <p className="text-[#B8C7E0] text-sm font-semibold tracking-wider uppercase">
-                        See More About Our Courses
-                    </p>
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-[#B8C7E0] group-hover:translate-x-1 transition-transform"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                    >
-                        <path
-                            fillRule="evenodd"
-                            d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                            clipRule="evenodd"
-                        />
-                    </svg>
-                    <div className="h-px bg-gradient-to-r from-[#B8C7E0] to-transparent w-8 group-hover:w-12 transition-all duration-300"></div>
-                </motion.div>
-            </div>
+
         </div>
     );
 }
