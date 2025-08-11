@@ -1,9 +1,10 @@
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
 import { MdEmail, MdPhone, MdLocationOn } from 'react-icons/md';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { FaTiktok } from "react-icons/fa6";
 
 const Footer = () => {
   const controls = useAnimation();
@@ -48,6 +49,14 @@ const Footer = () => {
     }
   };
 
+  const socialMedia = [
+    { Icon: FaFacebook, url: "https://web.facebook.com/profile.php?id=61554020794717" },
+    { Icon: FaTiktok, url: "https://www.tiktok.com/@sl.codinggura?_t=ZS-8ymsDSUVi32&_r=1" },
+    { Icon: FaInstagram, url: "" },
+    { Icon: FaLinkedin, url: "https://www.linkedin.com/company/codinggura/" },
+    { Icon: FaYoutube, url: "https://www.youtube.com/@slcodinggura" }
+  ];
+
   return (
     <motion.footer
       id="contact"
@@ -71,11 +80,11 @@ const Footer = () => {
               Transforming careers through quality tech education. Join us on the journey to mastery.
             </p>
             <div className="flex space-x-4 pt-2">
-              {[FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaYoutube].map((Icon, index) => (
+              {socialMedia.map(({ Icon, url }, index) => (
                 <motion.a
                   key={index}
                   variants={itemVariants}
-                  href="#"
+                  href={url}
                   className="text-gray-300 hover:text-white transition-colors"
                   whileHover={{ y: -3 }}
                   target="_blank"
@@ -154,7 +163,7 @@ const Footer = () => {
                 className="flex items-start"
               >
                 <MdLocationOn className="w-5 h-5 mt-1 flex-shrink-0 text-[#385780]" />
-                <span className="ml-2 text-gray-300">Anuradhapura</span>
+                <span className="ml-2 text-gray-300">Nugegoda, Colombo, Sri Lanka</span>
               </motion.li>
               <motion.li
                 variants={itemVariants}
@@ -162,10 +171,10 @@ const Footer = () => {
               >
                 <MdEmail className="w-5 h-5 text-[#385780]" />
                 <a
-                  href="mailto:info@codinggura.com"
+                  href="mailto:kalpanaudara058@gmail.com"
                   className="ml-2 text-gray-300 hover:text-white transition-colors"
                 >
-                  info@codinggura.com
+                  kalpanaudara058@gmail.com
                 </a>
               </motion.li>
               <motion.li
