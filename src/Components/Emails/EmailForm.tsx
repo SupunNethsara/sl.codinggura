@@ -84,8 +84,11 @@ function EmailForm({ onClose }: EmailFormProps) {
                     <div>
                         <h3 className="text-3xl font-bold text-white mb-1">{translations.formTitle}</h3>
                         <p className="text-blue-200 text-sm">
-                            {isSinhala ? "අපගේ තාක්ෂණික වැඩසටහනට එකතු වන්න" : "Join our cutting-edge technology program"}
+                            {isSinhala
+                                ? "අපගේ අධ්‍යාපනික වැඩසටහනට එකතු වන්න"
+                                : "Join Our Academic Excellence Program"}
                         </p>
+
                     </div>
                     <button
                         onClick={onClose}
@@ -99,7 +102,7 @@ function EmailForm({ onClose }: EmailFormProps) {
 
                 {submitStatus === 'success' ? (
                     <div className="text-center py-12">
-                        <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-blue-700 bg-opacity-30 mb-6 border-2 border-green-300">
+                        <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-[#283d5e] bg-opacity-30 mb-6 border-2 border-green-300">
                             <svg className="h-10 w-10 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
@@ -122,7 +125,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                         value={formData.name}
                                         onChange={handleInputChange}
                                         required
-                                        className="w-full px-5 py-3 bg-blue-900 bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
+                                        className="w-full px-5 py-3 bg-[#283d5e] bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
                                         placeholder={isSinhala ? "ඔබගේ නම" : "Enter your name"}
                                     />
                                     <div className="absolute right-3 top-3 text-blue-300">
@@ -145,7 +148,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                         value={formData.email}
                                         onChange={handleInputChange}
                                         required
-                                        className="w-full px-5 py-3 bg-blue-900 bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
+                                        className="w-full px-5 py-3 bg-[#283d5e] bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
                                         placeholder={isSinhala ? "ඔබගේ ඊමේල් ලිපිනය" : "your.email@example.com"}
                                     />
                                     <div className="absolute right-3 top-3 text-blue-300">
@@ -168,7 +171,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                         value={formData.phone}
                                         onChange={handleInputChange}
                                         required
-                                        className="w-full px-5 py-3 bg-blue-900 bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
+                                        className="w-full px-5 py-3 bg-[#283d5e] bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white placeholder-blue-200 placeholder-opacity-50"
                                         placeholder={isSinhala ? "දුරකථන අංකය" : "+94 77 123 4567"}
                                     />
                                     <div className="absolute right-3 top-3 text-blue-300">
@@ -189,7 +192,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                         name="course"
                                         value={formData.course}
                                         onChange={handleInputChange}
-                                        className="w-full px-5 py-3 bg-blue-900 bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white appearance-none"
+                                        className="w-full px-5 py-3 bg-[#283d5e] bg-opacity-30 border border-blue-300 border-opacity-30 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition text-white appearance-none"
                                     >
                                         <option value="React Native">React Native Development</option>
                                         <option value="Full Stack">Full Stack Engineering</option>
