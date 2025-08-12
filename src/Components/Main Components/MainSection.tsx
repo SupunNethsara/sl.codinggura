@@ -12,12 +12,14 @@ import FeaturesList from "../Features/FeaturesList.tsx";
 import Feedback from "../Feedbacks/Feedback.tsx";
 import Footer from "../Footer/Footer.tsx";
 import NavaBar from "./NavaBar.tsx";
+import ScrollToTop from "../../Context/ScrollToTop.tsx";
 
 function MainSection() {
   return (
     <BrowserRouter>
       <LanguageProvider>
         <NavaBar />
+        <ScrollToTop/>
         <Routes>
           <Route
             path="/"
