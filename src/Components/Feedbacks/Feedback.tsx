@@ -48,6 +48,15 @@ const Feedback = () => {
             rating: 5,
             avatar: 'pasindu.jpg',
             date: '3 days ago'
+        },
+        {
+            id: 4,
+            name: 'Kaveesha',
+            role: 'ICBT Student',
+            comment:'I had an excellent experience with Coding Gura Academy’s React and Laravel training. The instructors provided clear, practical lessons from basics to advanced topics, using real-life examples and offering quick support. The well-structured curriculum gave me a complete view of modern full-stack development. Highly recommended for anyone wanting strong web development skills.',
+            rating: 5,
+            avatar: '/kaveesha.jpg',
+            date: '2 weeks ago'
         }
     ];
 
