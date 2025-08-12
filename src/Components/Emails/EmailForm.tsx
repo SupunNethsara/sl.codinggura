@@ -92,7 +92,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                     </div>
                     <button
                         onClick={onClose}
-                        className="text-blue-200 hover:text-white transition-colors p-2 rounded-full hover:bg-blue-700 hover:bg-opacity-30"
+                        className="text-blue-200 hover:text-white transition-colors p-2 rounded-full hover:bg-[#253859] hover:bg-opacity-30"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -228,7 +228,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                 onClick={onClose}
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="px-6 py-3 border border-blue-300 border-opacity-30 rounded-xl text-blue-200 hover:text-white hover:bg-blue-700 hover:bg-opacity-30 transition-colors"
+                                className="px-6 py-3 border border-blue-300 border-opacity-30 rounded-xl text-blue-200 hover:text-white hover:bg-[#253859] hover:bg-opacity-30 transition-colors"
                                 disabled={isSubmitting}
                             >
                                 {translations.close}
@@ -237,7 +237,7 @@ function EmailForm({ onClose }: EmailFormProps) {
                                 type="submit"
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.98 }}
-                                className={`px-6 py-3 rounded-xl text-white font-medium ${isSubmitting ? 'bg-blue-400' : 'bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600'} transition-colors flex items-center`}
+                                className={`px-6 py-3 rounded-xl text-white font-medium ${isSubmitting ? 'bg-blue-400' : 'bg-gradient-to-r from-blue-400 to-blue-500 hover:bg-[#253859]'} transition-colors flex items-center`}
                                 disabled={isSubmitting}
                             >
                                 {isSubmitting ? (
