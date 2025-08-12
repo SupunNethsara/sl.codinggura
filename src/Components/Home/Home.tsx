@@ -17,7 +17,7 @@ function Home() {
   const translations = {
     title: isSinhala
       ? "සාර්ථක මෘදුකාංග ඉංජිනේරුවෙකු වීම ඔබේ සිහිනයක්ද?"
-      : "Is your dream to become a successful software engineer quickly?",
+      : "Is your dream to become a successful software engineer ?",
     subtitle: isSinhala
       ? "එසේනම් අප හා එකතුවී ඔබේ අනාගතය කරා පියවර ගන්න!"
       : "Then join us now and take the first step toward your future!",

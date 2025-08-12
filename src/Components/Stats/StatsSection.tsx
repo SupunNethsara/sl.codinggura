@@ -91,10 +91,12 @@ function StatsSection() {
         ),
       },
       {
-        title: isSinhala ? "උපාධි ලබා ගැනීමේ අනුපාතය" : "Graduation Rate",
-        value: 300,
+        title: isSinhala ? "ප්‍රායෝගික ව්‍යාපෘතිය" : "Practical Project",
+        value: 50 ,
         change: "+2.1%",
-        description: isSinhala ? "සාමාන්‍ය උපාධි ලබා ගැනීමේ අනුපාතය" : "Average graduation rate",
+        description: isSinhala
+          ? "පාඨමාලා සාර්ථකව අවසන් කළ විද්‍යාර්ථීන්ගේ සාමාන්‍යය"
+          : "Average students completing programs",
         icon: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
