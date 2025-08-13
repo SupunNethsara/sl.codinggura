@@ -9,6 +9,7 @@ import { motion, useAnimation, useInView } from "framer-motion";
 
 type Feedback = {
   id: number;
+  company: string;
   name: string;
   role: string;
   comment: string;
@@ -30,7 +31,8 @@ const Feedback = () => {
     {
       id: 1,
       name: "Harshana Wijayasinghe",
-      role: "CTO" + "GensoftPvtLtd",
+      role: "CTO",
+      company: "Gensoft Pvt Ltd",
       comment:
         "Kalpana is a knowledgeable, skilled, and dedicated trainer whom I highly recommend to anyone seeking to learn and train in software development using cutting-edge technologies.",
       rating: 5,
@@ -41,6 +43,7 @@ const Feedback = () => {
       id: 2,
       name: "Nadl",
       role: "Student in IIT",
+      company: "",
       comment:
         "Kalpana de Silva is an exceptional software development instructor who combines deep expertise with a clear, engaging teaching style. His practical, up-to-date lessons and hands-on activities make complex concepts easy to grasp, while his patience and approachability ensure every student's success. Highly recommended!",
       rating: 5,
@@ -51,6 +54,7 @@ const Feedback = () => {
       id: 3,
       name: "Thushan Wickramaarachchi",
       role: "Senior Systems Engineer | Courtaulds Trading Company (Pvt) Ltd",
+      company: "",
       comment:
         "Highly recommended! The lecturer clearly explains concepts from basics to advanced, offers personal attention, and shares valuable industry insights. His practical training fully prepares students for a career in full stack web development.",
       rating: 5,
@@ -61,6 +65,7 @@ const Feedback = () => {
       id: 4,
       name: "pasindu Lakshan",
       role: "ICBT Student",
+      company: "",
       comment:
         "Learning with Coding Gura Academy is truly transformative. The lessons are clear and practical, making complex concepts easy to grasp. The instructors are patient, passionate, and dedicated to each student's success. Beyond coding, they inspire confidence and a love for problem-solving. Coding Gura Academy is where potential grows into achievement.",
       rating: 5,
@@ -71,12 +76,23 @@ const Feedback = () => {
       id: 5,
       name: "Kaveesha",
       role: "ICBT Student",
+      company: "",
       comment:
         "I had an excellent experience with Coding Gura Academy's React and Laravel training. The instructors provided clear, practical lessons from basics to advanced topics, using real-life examples and offering quick support. The well-structured curriculum gave me a complete view of modern full-stack development. Highly recommended for anyone wanting strong web development skills.",
       rating: 5,
       avatar: "/kaveesha.jpg",
       date: "2 weeks ago",
     },
+    {
+      id: 6,
+      name: "Sanduni",
+      role: "Student BEng (Hons) in Software Engineering (TOP UP) – London Metropolitan (ESOFT metro Campus)",
+      company: "",
+      comment: "I feel truly fortunate to have been part of this course. Sir’s exceptional teaching style, patience, and genuine dedication turned even the most complex topics into simple, enjoyable lessons. Every class was a perfect balance of theory, practical application, and real-world insights that kept learning engaging and effective. Beyond gaining strong technical skills, I’ve built the confidence to step into industry projects with ease. This is more than just a course – it’s a career-shaping experience, and I wholeheartedly recommend it to anyone who wants to learn from the best and prepare for a successful future in the industry.",
+      rating: 5,
+      avatar: "/Saduni.jpg",
+      date: "2 weeks ago",
+    }
   ];
 
   useEffect(() => {
@@ -282,6 +298,9 @@ const Feedback = () => {
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-600">
                       {feedbacks[activeIndex].role}
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-600">
+                      {feedbacks[activeIndex].company}
                     </p>
                     <p className="text-xs mt-0.5 sm:mt-1 text-gray-500">
                       {feedbacks[activeIndex].date}
